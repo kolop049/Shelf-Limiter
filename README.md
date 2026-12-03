@@ -4,56 +4,47 @@
   <img src="About/Preview.png" alt="Shelf Limiter" width="324">
 </p>
 
-**Shelf Limiter is a RimWorld 1.6 mod that lets players set separate per-resource maximums for vanilla shelves, nutrient paste hoppers, and stockpile zones.**
+**Tell a shelf to hold only 10 meals, or cap an entire stockpile at 300 steel.** Shelf Limiter adds per-item and category-wide storage limits to RimWorld 1.6 and 1.7.
+
+[GitHub Releases](https://github.com/kolop049/Shelf-Limiter/releases) · [Nexus Mods](https://www.nexusmods.com/rimworld/mods/731)
 
 ## Features
 
-* Set a separate maximum for every resource.
-* Leave a field empty to preserve normal vanilla behavior.
-* Supports vanilla shelves, small shelves, nutrient paste hoppers, stockpile zones, and dumping stockpile zones.
-* Linked shelves share one group-wide limit.
-* Stockpile and dumping-zone limits apply across the entire zone, not per cell.
-* Values automatically cap at each resource’s physical storage capacity.
-* Lowering a limit makes only the excess amount eligible for hauling.
-* Accounts for resources that pawns are already carrying to storage.
-* Displays `Default` when no limit is configured and `Mixed` when selected storage targets have different limits.
-* Pressing Enter commits the field and releases keyboard focus.
-* Shows the currently stored amount and configured limit in the tooltip.
-* Provides subtle status markers when storage is below, at, or above its limit.
-* The **Reset limits** button clears every configured maximum without changing vanilla storage permissions.
-* Vanilla copy/paste storage settings also copy the limits.
-* Limits persist in saved games.
-
-Other containers and modded storage buildings are not changed.
+- Set a maximum for an individual item or a shared maximum for a category and its subcategories.
+- Set limits on vanilla shelves, small shelves, nutrient paste hoppers, stockpile zones, and dumping stockpile zones.
+- Apply one shared limit across linked shelves or an entire stockpile zone.
+- Account for items pawns are already hauling to storage and clamp limits to the storage’s physical capacity.
+- See the stored amount and configured limit in the item’s tooltip. A colored marker shows whether storage is below, at, or above its limit.
+- Copy limits with RimWorld’s built-in storage settings copy and paste. Limits persist in saved games.
 
 ## Requirements
 
-* RimWorld 1.6
-* [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)
+- RimWorld 1.6 or 1.7
+- [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)
 
 ## Installation
 
 1. Download the latest release.
 2. Extract the `Shelf Limiter` folder into RimWorld’s `Mods` directory.
-3. Enable Harmony and Shelf Limiter in the mod list.
-4. Keep Harmony above Shelf Limiter in the load order.
+3. Enable Harmony and Shelf Limiter in the mod list. Place Harmony above Shelf Limiter in the load order.
 
 ## Usage
 
-Select supported storage and open its **Storage** tab. Enter a number beside any resource to set its maximum. Clear the field to restore default behavior.
+Open the **Storage** tab and type a number beside an item or category. For example, a **Foods** limit of `300` counts 200 rice, 70 corn, and 30 meals toward the same cap.
 
-Linked shelves share one group-wide maximum while vanilla decides how resources are distributed between them.
+- Entering a number beside an unchecked item enables that item if the storage supports it. Category limits use your existing item filters.
+- Press **Enter** to leave the field. Clear the number or right-click the field to restore `Default`.
+- Select multiple storage targets to edit them together. If their limits differ, the field shows `Mixed`. Entering a number applies it to every selected target.
+- Use **Reset limits** to clear all limits for the selected storage and keep its item filters.
 
-For stockpile and dumping stockpile zones, each limit applies across the entire zone rather than to each individual cell.
-
-When multiple supported storage targets are selected, shared limits appear normally while differing limits display `Mixed`. Entering a number applies it to every selected target without linking them together.
-
-If storage already contains more than its new maximum, pawns can haul the excess to another valid destination. Another storage destination must accept the resource and have free space.
+If you lower a limit below the amount already stored, pawns can haul the excess away when another valid destination has room.
 
 ## Compatibility
 
-Shelf Limiter uses Harmony patches and does not replace vanilla definitions. Mods that heavily rewrite the storage interface or hauling logic may require compatibility work.
+Shelf Limiter uses Harmony patches and supports the vanilla storage types listed above. Mods that rewrite storage or hauling may require compatibility work.
+
+Pawns use their normal work and storage priorities. Shelf Limiter checks the cap before a stack-merge job starts to prevent repeated failed hauling attempts. Partial stacks within the same shelf group may stay separate while the group is at its cap.
 
 ## License
 
-The original Shelf Limiter source code is available under the [MIT License](LICENSE). RimWorld and any visual elements derived from it belong to Ludeon Studios. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+The original Shelf Limiter source code is available under the [MIT License](LICENSE). RimWorld and any visual elements derived from it belong to Ludeon Studios. See [Third-Party Notices](THIRD-PARTY-NOTICES.md).
